@@ -127,6 +127,17 @@ that does not start says why in one line: `kubectl logs deployment/<name>-api --
 4. Under **Environment** they choose what this environment may do. dev and test start by sending no email to anybody, and pre-prod sends it to
    one inbox, once you enter that inbox there. No restart is needed.
 
+## Load your licence
+
+Every part of the product works for 30 days after the installation. To go on after that, it needs a licence file from E Lex Ratio:
+
+1. In the console, open **Licence** and copy the installation's address.
+2. Send it, with your organization's name, to `renewals@courtcasemanagement.com`.
+3. Load the file you receive on the same page. It works at once and needs no connection to us.
+
+Each environment needs a licence. Without one, nothing new can be started once the 30 days are over. Records stay readable and work that is
+open can be finished.
+
 ## Court seals
 
 To seal documents, a court needs a key and a certificate of its own. Make the key `court-seal-<tenant id>` in the key ring, for asymmetric

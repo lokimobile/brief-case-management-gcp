@@ -1,0 +1,65 @@
+# The values of the chart. Google Cloud Marketplace fills them from the installation form (schema.yaml): this file only
+# says which exist.
+marketplace:
+  # The Dockerfile replaces these three with the listing's identifiers and the release.
+  partnerId: '$PARTNER_ID'
+  productId: '$PRODUCT_ID'
+  version: '$VERSION'
+  # The secret the Marketplace makes for the report of users (decision 0495). Empty with Helm: nothing is reported.
+  reportingSecret: ''
+images:
+  api: ''
+  worker: ''
+  ocr: ''
+  collab: ''
+  web: ''
+  publicapi: ''
+  gotenberg: ''
+  clamav: ''
+serviceAccountName: ''
+domain: ''
+environmentType: prod
+ingress:
+  tlsSecretName: ''
+  staticIpName: ''
+  sslPolicyName: ''
+database:
+  host: ''
+  port: 5432
+  name: ''
+  ownerUser: ''
+  ownerPassword: ''
+gcp:
+  projectId: ''
+  bucket: ''
+  sealKeyRing: ''
+  vertexRegion: ''
+ai:
+  provider: gcp-vertex
+  model: ''
+  anthropicApiKey: ''
+  readDocuments: false
+signoff:
+  trustedKey: ''
+identity:
+  # supabase is for our own dev and test installations only (decision 0494); the installation form does not ask.
+  adapter: oidc
+  supabasePublishableKey: ''
+  internal:
+    issuer: ''
+    clientId: ''
+    clientSecret: ''
+  external:
+    issuer: ''
+    clientId: ''
+    clientSecret: ''
+    emailConfirmed: false
+smtp:
+  host: ''
+  from: ''
+generated:
+  appPassword: ''
+  queuePassword: ''
+  sessionSecret: ''
+  collabTicketSecret: ''
+  collabServiceToken: ''

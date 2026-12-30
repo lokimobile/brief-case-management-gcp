@@ -1,0 +1,337 @@
+# The installation form and the images of the Google Cloud Marketplace listing (decision 0190). The Dockerfile replaces
+# $REGISTRY, $VERSION, $PARTNER_ID and $PRODUCT_ID.
+x-google-marketplace:
+  schemaVersion: v2
+  applicationApiVersion: v1beta1
+  partnerId: $PARTNER_ID
+  solutionId: $PRODUCT_ID
+  publishedVersion: '$VERSION'
+  publishedVersionMetadata:
+    releaseNote: >-
+      AI Native Case Management, rebuilt in Go.
+    releaseTypes:
+      - Feature
+    recommended: true
+  images:
+    '':
+      properties:
+        images.api:
+          type: FULL
+    worker:
+      properties:
+        images.worker:
+          type: FULL
+    ocr:
+      properties:
+        images.ocr:
+          type: FULL
+    collab:
+      properties:
+        images.collab:
+          type: FULL
+    web:
+      properties:
+        images.web:
+          type: FULL
+    publicapi:
+      properties:
+        images.publicapi:
+          type: FULL
+    gotenberg:
+      properties:
+        images.gotenberg:
+          type: FULL
+    clamav:
+      properties:
+        images.clamav:
+          type: FULL
+  clusterConstraints:
+    k8sVersion: '>=1.30.0'
+    resources:
+      - replicas: 3
+        requests:
+          cpu: 500m
+          memory: 4Gi
+    istio:
+      type: UNSUPPORTED
+
+form:
+  - widget: help
+    description: >-
+      Before you install, prepare the Google Cloud services, sign-in and certificate this form asks for. The user guide
+      has every step.
+
+properties:
+  name:
+    type: string
+    x-google-marketplace:
+      type: NAME
+  namespace:
+    type: string
+    x-google-marketplace:
+      type: NAMESPACE
+  serviceAccountName:
+    type: string
+    title: Service account
+    description: >-
+      The Kubernetes service account you prepared, bound to your Google service account with Workload Identity
+      Federation for GKE.
+    x-google-marketplace:
+      type: SERVICE_ACCOUNT
+      serviceAccount:
+        description: >-
+          Runs the application's pods. It needs no Kubernetes permission: it only carries the Google Cloud identity.
+        roles: []
+  domain:
+    type: string
+    title: Domain
+    description: >-
+      The domain of the installation, for example cms.example.org. The console is admin.<domain>, and each court gets a name under it.
+    pattern: ^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$
+  environmentType:
+    type: string
+    title: Environment type
+    description: >-
+      What this installation is for. dev is where the configuration is made; test, pre-prod and prod take it from the
+      environment before them. It cannot be changed after the installation.
+    default: prod
+    enum:
+      - dev
+      - test
+      - pre-prod
+      - prod
+  ingress.tlsSecretName:
+    type: string
+    title: TLS secret
+    description: >-
+      The kubernetes.io/tls secret in the same namespace, whose certificate covers the domain and *.<domain>.
+    default: acm-tls
+  ingress.staticIpName:
+    type: string
+    title: Static IP address name
+    description: >-
+      The name of a reserved global static IP address. Optional.
+  ingress.sslPolicyName:
+    type: string
+    title: SSL policy name
+    description: >-
+      The name of an SSL policy of your project, to refuse old TLS versions. Optional.
+  database.host:
+    type: string
+    title: Database host
+    description: >-
+      The private IP address or name of your Cloud SQL for PostgreSQL 17 instance.
+  database.port:
+    type: integer
+    title: Database port
+    description: >-
+      The PostgreSQL port.
+    default: 5432
+  database.name:
+    type: string
+    title: Database name
+    description: >-
+      An empty database for the application.
+    default: acm
+  database.ownerUser:
+    type: string
+    title: Database owner
+    description: >-
+      The user that owns the database. The installation creates its own restricted users with it.
+    default: postgres
+  database.ownerPassword:
+    type: string
+    title: Database owner password
+    description: >-
+      The password of the database owner.
+    x-google-marketplace:
+      type: MASKED_FIELD
+  marketplace.reportingSecret:
+    type: string
+    title: Usage reporting secret
+    description: >-
+      Google Cloud Marketplace makes it. In production, the number of users is reported with it once a month.
+    x-google-marketplace:
+      type: REPORTING_SECRET
+  gcp.projectId:
+    type: string
+    title: Google Cloud project ID
+    description: >-
+      The project that holds the bucket, Pub/Sub, Secret Manager and Cloud KMS, and Vertex AI if you use it.
+  gcp.bucket:
+    type: string
+    title: Documents bucket
+    description: >-
+      The Cloud Storage bucket for documents.
+  gcp.sealKeyRing:
+    type: string
+    title: Court seal key ring
+    description: >-
+      The Cloud KMS key ring, as projects/<project>/locations/<location>/keyRings/<ring>.
+  ai.provider:
+    type: string
+    title: AI provider
+    description: >-
+      gcp-vertex is Claude on Vertex AI in your own project. anthropic is Claude from Anthropic, with an API key of your
+      own. off hides every AI feature.
+    default: gcp-vertex
+    enum:
+      - gcp-vertex
+      - anthropic
+      - 'off'
+  ai.model:
+    type: string
+    title: Claude model
+    description: >-
+      The model's ID. On Vertex AI, one that you enabled for your project in Model Garden.
+    default: claude-sonnet-5-5
+  gcp.vertexRegion:
+    type: string
+    title: Vertex AI location
+    description: >-
+      Where Claude runs, for gcp-vertex: us, eu, global or a region. The newest models are not in the single regions.
+    default: us
+  ai.anthropicApiKey:
+    type: string
+    title: Anthropic API key
+    description: >-
+      Needed for the anthropic provider, and to read uploaded documents into forms. Otherwise leave it empty.
+    x-google-marketplace:
+      type: MASKED_FIELD
+  ai.readDocuments:
+    type: boolean
+    title: Read uploaded documents into forms
+    description: >-
+      Claude reads a document that a person uploads and suggests answers to the form. It uses the Anthropic API key,
+      whichever provider you chose.
+    default: false
+  signoff.trustedKey:
+    type: string
+    title: Sign-off key of the environment before this one
+    description: >-
+      For pre-prod and prod only: the public key that checks the sign-off of a configuration pack. Without it these
+      environments refuse every pack. Leave it empty for dev and test.
+  identity.internal.issuer:
+    type: string
+    title: Staff sign-in issuer
+    description: >-
+      The OpenID Connect issuer URL for staff users.
+  identity.internal.clientId:
+    type: string
+    title: Staff sign-in client ID
+    description: >-
+      The client ID registered at that issuer.
+    default: acm-staff
+  identity.internal.clientSecret:
+    type: string
+    title: Staff sign-in client secret
+    description: >-
+      The client secret registered at that issuer.
+    x-google-marketplace:
+      type: MASKED_FIELD
+  identity.external.issuer:
+    type: string
+    title: Public sign-in issuer
+    description: >-
+      The OpenID Connect issuer URL for public users.
+  identity.external.clientId:
+    type: string
+    title: Public sign-in client ID
+    description: >-
+      The client ID registered at that issuer.
+    default: acm-public
+  identity.external.clientSecret:
+    type: string
+    title: Public sign-in client secret
+    description: >-
+      The client secret registered at that issuer.
+    x-google-marketplace:
+      type: MASKED_FIELD
+  identity.external.emailConfirmed:
+    type: boolean
+    title: Public sign-in confirms email addresses
+    description: >-
+      Select this only if every way of signing in at that issuer confirms the person's email address and its tokens do
+      not say so, as with Microsoft Entra External ID.
+    default: false
+  smtp.host:
+    type: string
+    title: SMTP server
+    description: >-
+      The host name of the SMTP server that sends email (STARTTLS).
+  smtp.from:
+    type: string
+    title: Sender email address
+    description: >-
+      The address email is sent from.
+  generated.appPassword:
+    type: string
+    x-google-marketplace:
+      type: GENERATED_PASSWORD
+      generatedPassword:
+        length: 64
+        includeSymbols: false
+        base64: false
+  generated.queuePassword:
+    type: string
+    x-google-marketplace:
+      type: GENERATED_PASSWORD
+      generatedPassword:
+        length: 64
+        includeSymbols: false
+        base64: false
+  generated.sessionSecret:
+    type: string
+    x-google-marketplace:
+      type: GENERATED_PASSWORD
+      generatedPassword:
+        length: 64
+        includeSymbols: false
+        base64: false
+  generated.collabTicketSecret:
+    type: string
+    x-google-marketplace:
+      type: GENERATED_PASSWORD
+      generatedPassword:
+        length: 64
+        includeSymbols: false
+        base64: false
+  generated.collabServiceToken:
+    type: string
+    x-google-marketplace:
+      type: GENERATED_PASSWORD
+      generatedPassword:
+        length: 64
+        includeSymbols: false
+        base64: false
+
+required:
+  - name
+  - namespace
+  - serviceAccountName
+  - marketplace.reportingSecret
+  - domain
+  - environmentType
+  - ingress.tlsSecretName
+  - database.host
+  - database.port
+  - database.name
+  - database.ownerUser
+  - database.ownerPassword
+  - gcp.projectId
+  - gcp.bucket
+  - gcp.sealKeyRing
+  - ai.provider
+  - identity.internal.issuer
+  - identity.internal.clientId
+  - identity.internal.clientSecret
+  - identity.external.issuer
+  - identity.external.clientId
+  - identity.external.clientSecret
+  - smtp.host
+  - smtp.from
+  - generated.appPassword
+  - generated.queuePassword
+  - generated.sessionSecret
+  - generated.collabTicketSecret
+  - generated.collabServiceToken

@@ -1,0 +1,6 @@
+apiVersion: v2
+name: ai-native-case-management
+description: AI Native Case Management for courts and tribunals
+type: application
+# The release's version is the images' tag and the schema's publishedVersion; the chart is never published by itself.
+version: 1.0.0

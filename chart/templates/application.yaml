@@ -1,0 +1,41 @@
+apiVersion: app.k8s.io/v1beta1
+kind: Application
+metadata:
+  name: {{ .Release.Name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/name: {{ .Release.Name }}
+  annotations:
+    marketplace.cloud.google.com/deploy-info: {{ dict "partner_id" .Values.marketplace.partnerId "product_id" .Values.marketplace.productId "partner_name" "AI Native Case Management" | toJson | quote }}
+spec:
+  descriptor:
+    type: AI Native Case Management
+    version: {{ .Values.marketplace.version | quote }}
+    description: AI-native case management for courts and tribunals.
+    notes: |-
+      Point these names at the Ingress address (kubectl get ingress {{ .Release.Name }} --namespace {{ .Release.Namespace }}):
+      {{ .Values.domain }} and *.{{ .Values.domain }}. Then follow "Set up the first court" in the user guide.
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ .Release.Name }}
+  addOwnerRef: true
+  info:
+    - name: Installation console
+      value: https://admin.{{ .Values.domain }}
+  # Without BackendConfig and FrontendConfig (loadbalancer.yaml): Google's installer looks every kind up, and fails in a
+  # cluster that has no such kind. They are removed with the application all the same: it owns them.
+  componentKinds:
+    - group: apps
+      kind: Deployment
+    - group: batch
+      kind: Job
+    - group: ""
+      kind: Service
+    - group: ""
+      kind: ConfigMap
+    - group: ""
+      kind: Secret
+    - group: networking.k8s.io
+      kind: Ingress
+    - group: networking.k8s.io
+      kind: NetworkPolicy

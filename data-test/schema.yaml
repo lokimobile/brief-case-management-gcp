@@ -1,0 +1,53 @@
+# Google's verification installation: no customer services, so PostgreSQL runs in the cluster and every answer of the
+# form is a synthetic value. The Dockerfile replaces $REGISTRY and $VERSION.
+properties:
+  images.postgres:
+    type: string
+    default: $REGISTRY/verification-postgres:$VERSION
+  database.ownerPassword:
+    type: string
+    default: synthetic-verification-only
+    x-google-marketplace:
+      type: MASKED_FIELD
+  marketplace.reportingSecret:
+    type: string
+    default: synthetic-reporting-secret
+    x-google-marketplace:
+      type: REPORTING_SECRET
+  domain:
+    type: string
+    default: cms.example.org
+  database.host:
+    type: string
+    default: synthetic
+  gcp.projectId:
+    type: string
+    default: synthetic
+  gcp.bucket:
+    type: string
+    default: synthetic
+  gcp.sealKeyRing:
+    type: string
+    default: projects/synthetic/locations/us/keyRings/synthetic
+  identity.internal.issuer:
+    type: string
+    default: https://login.example.org/staff
+  identity.internal.clientSecret:
+    type: string
+    default: synthetic
+    x-google-marketplace:
+      type: MASKED_FIELD
+  identity.external.issuer:
+    type: string
+    default: https://login.example.org/public
+  identity.external.clientSecret:
+    type: string
+    default: synthetic
+    x-google-marketplace:
+      type: MASKED_FIELD
+  smtp.host:
+    type: string
+    default: smtp.example.org
+  smtp.from:
+    type: string
+    default: court@example.org

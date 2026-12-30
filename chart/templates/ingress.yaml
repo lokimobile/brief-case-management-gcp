@@ -1,0 +1,47 @@
+# The one public entry: the installation's domain, its console (admin.), every court's host and live co-authoring
+# (collab.) and the public API for other systems (connect.). GKE reads the ingress class from the annotation only; it
+# ignores an Ingress that sets ingressClassName.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ .Release.Name }}
+  labels:
+    app.kubernetes.io/name: {{ .Release.Name }}
+    app.kubernetes.io/part-of: ai-native-case-management
+  annotations:
+    kubernetes.io/ingress.class: gce
+    kubernetes.io/ingress.allow-http: "false"
+    {{- if .Values.ingress.sslPolicyName }}
+    networking.gke.io/v1beta1.FrontendConfig: {{ .Release.Name }}
+    {{- end }}
+    {{- with .Values.ingress.staticIpName }}
+    kubernetes.io/ingress.global-static-ip-name: {{ . | quote }}
+    {{- end }}
+spec:
+  tls:
+    - secretName: {{ .Values.ingress.tlsSecretName | quote }}
+  rules:
+    {{- range $prefix, $service := dict "collab" "collab" "connect" "publicapi" }}
+    - host: {{ printf "%s.%s" $prefix $.Values.domain | quote }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ $.Release.Name }}-{{ $service }}
+                port:
+                  name: main
+    {{- end }}
+    {{- range list .Values.domain (printf "*.%s" .Values.domain) }}
+    - host: {{ . | quote }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ $.Release.Name }}-web
+                port:
+                  name: main
+    {{- end }}

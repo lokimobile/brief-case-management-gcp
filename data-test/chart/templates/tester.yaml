@@ -1,0 +1,43 @@
+# The functional test of Google's verification: every service answers its health check, and the web application reaches
+# the API. It uses the web image, which has a shell and wget.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: {{ .Release.Name }}-tester
+  labels:
+    app.kubernetes.io/name: {{ .Release.Name }}
+    app.kubernetes.io/component: tester
+  annotations:
+    marketplace.cloud.google.com/verification: test
+spec:
+  restartPolicy: Never
+  automountServiceAccountToken: false
+  securityContext:
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+    - name: tester
+      image: {{ .Values.images.web | quote }}
+      securityContext:
+        allowPrivilegeEscalation: false
+        runAsNonRoot: true
+        capabilities:
+          drop:
+            - ALL
+      command:
+        - /bin/sh
+        - -ec
+        - |
+          for url in \
+            http://{{ .Release.Name }}-api:3000/health \
+            http://{{ .Release.Name }}-worker:3002/health \
+            http://{{ .Release.Name }}-ocr:3000/health \
+            http://{{ .Release.Name }}-collab:3005/health \
+            http://{{ .Release.Name }}-publicapi:3004/health \
+            http://{{ .Release.Name }}-gotenberg:3000/health \
+            http://{{ .Release.Name }}-web:8080/health \
+            http://{{ .Release.Name }}-web:8080/api/health; do
+            echo "$url"
+            wget -q -T 20 -O - "$url"
+            echo
+          done

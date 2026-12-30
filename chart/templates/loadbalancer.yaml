@@ -1,0 +1,28 @@
+# How Google's load balancer treats the public services. Its default cuts a connection after 30 seconds: too short for an
+# answer from Claude or a large upload, and it would end every live co-authoring session.
+{{- range $service, $seconds := dict "web" 300 "publicapi" 300 "collab" 86400 }}
+---
+apiVersion: cloud.google.com/v1
+kind: BackendConfig
+metadata:
+  name: {{ $.Release.Name }}-{{ $service }}
+  labels:
+    app.kubernetes.io/name: {{ $.Release.Name }}
+    app.kubernetes.io/part-of: ai-native-case-management
+spec:
+  timeoutSec: {{ $seconds }}
+  connectionDraining:
+    drainingTimeoutSec: 60
+{{- end }}
+{{- with .Values.ingress.sslPolicyName }}
+---
+apiVersion: networking.gke.io/v1beta1
+kind: FrontendConfig
+metadata:
+  name: {{ $.Release.Name }}
+  labels:
+    app.kubernetes.io/name: {{ $.Release.Name }}
+    app.kubernetes.io/part-of: ai-native-case-management
+spec:
+  sslPolicy: {{ . | quote }}
+{{- end }}

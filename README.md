@@ -7,9 +7,12 @@ with the listing.
 
 **Start with the [user guide](docs/user-guide.md).** It says what you need, how to install, and how to set up the first court.
 
+To see it first, take the [product tour](docs/product-tour.md).
+
 | Path | What it is |
 | --- | --- |
 | [docs/user-guide.md](docs/user-guide.md) | The installation guide |
+| [docs/product-tour.md](docs/product-tour.md) | What Brief looks like, in pictures |
 | [setup.sh](setup.sh) | Prepares your Google Cloud project: cluster, database, bucket, keys and secrets |
 | [schema.yaml](schema.yaml) | The installation form of the listing |
 | [chart/](chart) | The Helm chart that the listing installs |

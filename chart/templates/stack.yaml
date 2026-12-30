@@ -642,6 +642,26 @@ spec:
                 secretKeyRef:
                   key: ANTHROPIC_API_KEY
                   name: '{{ .Release.Name }}-secrets'
+            - name: AZURE_OPENAI_ENDPOINT
+              valueFrom:
+                configMapKeyRef:
+                  key: AZURE_OPENAI_ENDPOINT
+                  name: '{{ .Release.Name }}-settings'
+            - name: AZURE_OPENAI_DEPLOYMENT
+              valueFrom:
+                configMapKeyRef:
+                  key: AZURE_OPENAI_DEPLOYMENT
+                  name: '{{ .Release.Name }}-settings'
+            - name: AZURE_OPENAI_API_VERSION
+              valueFrom:
+                configMapKeyRef:
+                  key: AZURE_OPENAI_API_VERSION
+                  name: '{{ .Release.Name }}-settings'
+            - name: AZURE_OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  key: AZURE_OPENAI_API_KEY
+                  name: '{{ .Release.Name }}-secrets'
             - name: ADAPTER_IDENTITY
               valueFrom:
                 configMapKeyRef:
@@ -858,6 +878,26 @@ spec:
               valueFrom:
                 secretKeyRef:
                   key: ANTHROPIC_API_KEY
+                  name: '{{ .Release.Name }}-secrets'
+            - name: AZURE_OPENAI_ENDPOINT
+              valueFrom:
+                configMapKeyRef:
+                  key: AZURE_OPENAI_ENDPOINT
+                  name: '{{ .Release.Name }}-settings'
+            - name: AZURE_OPENAI_DEPLOYMENT
+              valueFrom:
+                configMapKeyRef:
+                  key: AZURE_OPENAI_DEPLOYMENT
+                  name: '{{ .Release.Name }}-settings'
+            - name: AZURE_OPENAI_API_VERSION
+              valueFrom:
+                configMapKeyRef:
+                  key: AZURE_OPENAI_API_VERSION
+                  name: '{{ .Release.Name }}-settings'
+            - name: AZURE_OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  key: AZURE_OPENAI_API_KEY
                   name: '{{ .Release.Name }}-secrets'
             - name: ADAPTER_IDENTITY
               valueFrom:

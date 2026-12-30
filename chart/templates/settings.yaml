@@ -14,6 +14,9 @@ data:
   AUTH_POST_SIGN_OUT_URL: {{ tpl `https://{{ .Values.domain }}/` . | quote }}
   AUTH_PUBLIC_BASE_URL: {{ tpl `https://{{ .Values.domain }}/api` . | quote }}
   AUTH_WEB_ORIGINS: {{ tpl `https://{{ .Values.domain }},https://admin.{{ .Values.domain }}` . | quote }}
+  AZURE_OPENAI_API_VERSION: {{ tpl `{{ if eq .Values.ai.provider "azure-openai" }}{{ .Values.ai.azureApiVersion }}{{ end }}` . | quote }}
+  AZURE_OPENAI_DEPLOYMENT: {{ tpl `{{ if eq .Values.ai.provider "azure-openai" }}{{ .Values.ai.model }}{{ end }}` . | quote }}
+  AZURE_OPENAI_ENDPOINT: {{ tpl `{{ if eq .Values.ai.provider "azure-openai" }}{{ .Values.ai.azureEndpoint }}{{ end }}` . | quote }}
   COLLAB_PUBLIC_URL: {{ tpl `wss://collab.{{ .Values.domain }}` . | quote }}
   GCP_PROJECT_ID: {{ tpl `{{ .Values.gcp.projectId }}` . | quote }}
   GCP_SEAL_KMS_KEY_RING: {{ tpl `{{ .Values.gcp.sealKeyRing }}` . | quote }}

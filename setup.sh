@@ -195,9 +195,12 @@ gcp:
   sealKeyRing: projects/$PROJECT/locations/$REGION/keyRings/$KEY_RING
   vertexRegion: us
 ai:
-  provider: gcp-vertex # or anthropic, or 'off'
+  provider: gcp-vertex # or anthropic, azure-openai or 'off'
   model: claude-sonnet-5-5
   anthropicApiKey: ''
+  azureEndpoint: '' # these three for azure-openai, whose model is the name of your deployment
+  azureApiVersion: '2024-10-21'
+  azureApiKey: ''
   readDocuments: false
 signoff:
   trustedKey: '' # pre-prod and prod: the public key of the environment before this one

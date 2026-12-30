@@ -51,8 +51,8 @@ You need a Google Cloud project with billing, the Owner role in it, a domain who
    - staff: `https://admin.<domain>/installation/auth/callback`, and `https://<court>.<domain>/api/auth/internal/callback` for every court;
    - public: `https://<court>.<domain>/api/auth/external/callback` for every court.
 3. **Email.** An SMTP server that offers STARTTLS on port 587, its user name and its password.
-4. **Claude.** Enable a Claude model for the project in Vertex AI Model Garden, or have an API key from Anthropic. You can also install
-   without AI.
+4. **An AI provider.** One of these: a Claude model that you enable for the project in Vertex AI Model Garden; an API key from Anthropic;
+   or an OpenAI model that you deployed in Azure, with its address and key. You can also install without AI.
 
 Text messages need nothing here: each court connects its own provider in the application.
 

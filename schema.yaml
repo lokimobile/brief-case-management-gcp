@@ -173,17 +173,20 @@ properties:
     title: AI provider
     description: >-
       gcp-vertex is Claude on Vertex AI in your own project. anthropic is Claude from Anthropic, with an API key of your
-      own. off hides every AI feature.
+      own. azure-openai is an OpenAI model that you deployed in Azure: what it reads leaves Google Cloud. off hides
+      every AI feature.
     default: gcp-vertex
     enum:
       - gcp-vertex
       - anthropic
+      - azure-openai
       - 'off'
   ai.model:
     type: string
-    title: Claude model
+    title: Model
     description: >-
-      The model's ID. On Vertex AI, one that you enabled for your project in Model Garden.
+      The Claude model's ID; on Vertex AI, one that you enabled for your project in Model Garden. For azure-openai, the
+      name of your deployment.
     default: claude-sonnet-5-5
   gcp.vertexRegion:
     type: string
@@ -196,6 +199,24 @@ properties:
     title: Anthropic API key
     description: >-
       Needed for the anthropic provider, and to read uploaded documents into forms. Otherwise leave it empty.
+    x-google-marketplace:
+      type: MASKED_FIELD
+  ai.azureEndpoint:
+    type: string
+    title: Azure OpenAI address
+    description: >-
+      For azure-openai only: the address of your Azure OpenAI resource, for example https://court.openai.azure.com.
+  ai.azureApiVersion:
+    type: string
+    title: Azure OpenAI API version
+    description: >-
+      For azure-openai only.
+    default: '2024-10-21'
+  ai.azureApiKey:
+    type: string
+    title: Azure OpenAI API key
+    description: >-
+      Needed for the azure-openai provider. Otherwise leave it empty.
     x-google-marketplace:
       type: MASKED_FIELD
   ai.readDocuments:

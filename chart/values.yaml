@@ -38,6 +38,9 @@ ai:
   provider: gcp-vertex
   model: ''
   anthropicApiKey: ''
+  azureEndpoint: ''
+  azureApiVersion: ''
+  azureApiKey: ''
   readDocuments: false
 signoff:
   trustedKey: ''
